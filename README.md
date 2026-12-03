@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Local Command and Start Center" width="900">
+<img src="docs/banner.png" alt="https://github.com/onknight/Local-Command-and-Start-Cente/blob/main/Local-Command-logo.svg" width="900">
 
 # Local Command and Start Center
 
