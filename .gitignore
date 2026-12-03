@@ -1,0 +1,12 @@
+# Backups and exports (they can contain your vault passwords)
+LC_Master_*.json
+LC_Vault_*.csv
+*.csv
+
+# Release zips (upload these to Releases instead)
+*.zip
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

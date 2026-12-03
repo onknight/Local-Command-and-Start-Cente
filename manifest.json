@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Local Command and Start Center",
+  "version": "1.5.0",
+  "description": "A private, local start page with search and voice search, shortcuts, and a CSV password vault.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtxNRiH60Zp7c0KyMmtAkR/VXTSdBdfAcqOdVTVWnfRvIUCJGJJrw4sY5L3HXpnqfZpo4ve+PQdJQIiQqZUuxoZ5pppKLElkhSEqy97pJXO6pURjhB9k0NL7eE1SfC5YKqZVy5L/DBkBwRDU3j7Eki7DRAW8/u7wDh4MNGSX1J0WxjWKZIvAKz884dvfJP5LRDPALN73kG4/+gvlXYYAJspJqDcQdWiOG19i5UaHFvkWoLJ1EVw36QhLjODPV5wyZ239JX4IE/8KdmBLX0uaJ/PfE4lgWKEtPXuqQ6lHZnAYc4xy4+ITRagQZlxghvjXj4w/8hgwT98Ydns3oVJsrQwIDAQAB",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,86 +1,130 @@
+<div align="center">
+
+<img src="docs/banner.png" alt="Local Command and Start Center" width="900">
+
 # Local Command and Start Center
 
-A private start page for your browser. It replaces the New Tab page with a Google search bar, shortcut tiles, a local password vault, and a custom wallpaper. Everything is stored on your own computer. Nothing is sent anywhere.
+**A private start page for your browser.** It replaces the New Tab page with Google search (now with voice), sortable shortcut tiles, a local password vault and your own wallpaper. Everything is stored on your computer.
 
-A Chrome extension (Manifest V3). See the [Changelog](#changelog) for the latest version.
+![Version](https://img.shields.io/badge/version-1.5.0-6a5acd)
+![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+<img src="docs/screenshot.png" alt="Local Command and Start Center screenshot" width="900">
+
+</div>
+
+---
 
 ## Features
-- **Google search** box, focused as soon as you open a tab
-- **Shortcut tiles** for your sites and local devices (routers, NAS, dashboards)
-- **Vault**: import a password-manager CSV, search it, and copy a username or password with one click
-- **Custom wallpaper** with adjustable position
-- **Full backup and restore** in a single JSON file
-- Works in Chrome, Edge, and Brave (any Chromium browser that supports Manifest V3)
+
+- 🔎 **Google search box**, focused as soon as you open a tab
+- 🎤 **Voice search**: click the mic or press **Alt + V**, speak, and it searches when you stop talking
+- 🧭 **Shortcut tiles** for websites and local devices (routers, NAS, Home Assistant, dashboards)
+- 🔤 **Sorting**: **A-Z**, **Z-A** or **Most Used**, which ranks tiles by how often you click them
+- 🔐 **Vault**: import a password-manager CSV, search it, and copy a username or password in one click
+- 🖼️ **Custom wallpaper** you can nudge into position
+- 💾 **Full backup and restore** in a single JSON file
+- ⌨️ **Keyboard-first "stealth" UI**: management controls stay hidden behind shortcuts
+- 🌐 Works in **Chrome** and **Edge** (any Chromium browser with Manifest V3; voice search doesn't work in Brave)
 
 ## Install
-1. Download this repository (green **Code** button → **Download ZIP**, or `git clone`) and unzip it.
-2. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
-3. Turn on **Developer mode**.
+
+This extension isn't on the Chrome Web Store. You load it yourself:
+
+1. Download the latest zip from [**Releases**](../../releases), or use **Code → Download ZIP**, and unzip it.
+2. Open `chrome://extensions` (or `edge://extensions`).
+3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the folder that directly contains `manifest.json`.
 5. Open a new tab.
 
-To also use it as your startup page: Settings → On startup → *Open the New Tab page*.
+To also use it as your startup page: **Settings → On startup → Open the New Tab page**.
 
-> Chrome extensions can't change a browser's "Home" button page. Use the New Tab / startup setting above.
+> Chrome extensions can't change the browser's Home button page. Use the New Tab or startup setting above.
+
+### Updating
+
+1. Click **DOWNLOAD BACKUP** first, just in case.
+2. Replace the files in your extension folder with the new ones.
+3. In `chrome://extensions`, click the **reload arrow** on the extension's card. It should show the new version.
+
+Your shortcuts, vault and wallpaper stay put. The `"key"` in `manifest.json` pins the extension's ID, so Chrome finds your data again. Don't delete that line.
 
 ## Keyboard shortcuts
+
 | Action | Keys |
-|---|---|
-| New shortcut | `Alt` + `N` |
-| Edit shortcut (while hovering it) | `Alt` + `E` |
-| Delete shortcut (while hovering it) | `Alt` + `D` |
-| Change wallpaper | `Alt` + `B` |
-| Nudge wallpaper | `Alt` + `Arrow keys` |
-| Reset wallpaper | `Alt` + `F1` |
-| Purge vault | `Alt` + `F2` |
-| Help panel | `?` |
+| --- | --- |
+| Voice search (start / stop) | <kbd>Alt</kbd> + <kbd>V</kbd> |
+| Cancel voice search | <kbd>Esc</kbd> |
+| Change sort (A-Z → Z-A → Most Used) | <kbd>Alt</kbd> + <kbd>S</kbd> |
+| New shortcut | <kbd>Alt</kbd> + <kbd>N</kbd> |
+| Edit shortcut (while hovering it) | <kbd>Alt</kbd> + <kbd>E</kbd> |
+| Delete shortcut (while hovering it) | <kbd>Alt</kbd> + <kbd>D</kbd> |
+| Change wallpaper | <kbd>Alt</kbd> + <kbd>B</kbd> |
+| Nudge wallpaper | <kbd>Alt</kbd> + <kbd>Arrow keys</kbd> |
+| Reset wallpaper | <kbd>Alt</kbd> + <kbd>F1</kbd> |
+| Purge vault | <kbd>Alt</kbd> + <kbd>F2</kbd> |
+| Help panel | <kbd>?</kbd> |
+| Close panels | <kbd>Esc</kbd> |
 
 Click a shortcut to open it in the current tab. Ctrl/Cmd-click or middle-click opens a new tab. To always open a new tab, set `OPEN_IN_NEW_TAB = true` at the top of `newtab.js`.
 
-## Backup and restore (do this before removing or reinstalling)
-1. Click **DOWNLOAD BACKUP**. This saves `LC_Master_v1.0.0.json` with your shortcuts, wallpaper, and vault. It is the only file you need to keep.
-2. Remove, reinstall, or update the extension.
-3. Open a new tab and click **RESTORE DATA**, then pick the JSON file. A summary shows what was found before anything is replaced.
+## Voice search
 
-Other options:
-- **EXPORT VAULT CSV** saves only your vault as a CSV (`name,username,password`).
-- **IMPORT CSV VAULT** replaces the vault from a CSV. It looks for name/title/site/url, user/login/email, and password columns, so Chrome and most password-manager exports work.
-- Both file pickers accept either format and detect which one you gave them.
+Click the 🎤 in the search box (or press **Alt + V**) and speak. Your words appear as you talk, and it searches Google when you stop. Click the mic again to stop early, or press **Esc** to cancel.
 
-**Removing the extension erases its stored data.** Always download a backup first.
+- **First use:** Chrome asks for microphone permission once. If the pop-up doesn't appear on the New Tab page, the extension opens a small setup tab. Click **ALLOW MICROPHONE** there.
+- **Options** at the top of the voice section in `newtab.js`:
+  - `VOICE_AUTO_SEARCH = false` fills the box without searching, so you can check it before pressing Enter.
+  - `VOICE_LANGUAGE = "en-CA"` (or `"fr-CA"`, etc.) sets the language. Leave it blank to use the browser's language.
 
-## Versioning
-The version lives in exactly one place: `"version"` in `manifest.json`. The page reads it from there. Backups, restores, and exports never change it. Change it by hand when you release a change.
+## Sorting
+
+The **SORT** button above the tiles (or **Alt + S**) switches between:
+
+- **A-Z / Z-A**: by name. Capital letters don't matter, and numbers sort naturally (Server 9 comes before Server 10).
+- **Most Used**: the tiles you click most come first, with ties sorted A-Z. New clicks reorder the tiles the next time you open a tab, so nothing jumps under your mouse.
+
+Your choice is remembered. Sorting only changes how tiles are shown, not your saved list.
+
+## Backup and restore
+
+| Button | What it does |
+| --- | --- |
+| **DOWNLOAD BACKUP** | Saves `LC_Master_v###.json`: shortcuts, click counts, sort choice, wallpaper and vault. This is the only file you need to keep. |
+| **RESTORE DATA** | Loads a backup. It shows what it found before anything is replaced. It also reads backups from older versions. |
+| **EXPORT VAULT CSV** | Saves only the vault as a CSV (`name,username,password`). |
+| **IMPORT CSV VAULT** | Replaces the vault from a CSV. It finds name/title/site/url, user/login/email and password columns, so Chrome and most password-manager exports work. |
+
+Both file pickers accept either format and detect which one you gave them.
+
+> ⚠️ **Removing the extension erases its stored data.** Always download a backup first.
 
 ## Privacy
-- All data (shortcuts, wallpaper, vault) is stored locally with `chrome.storage.local`.
-- The extension makes no network requests of its own. The search box submits to Google only when you press Enter, and shortcuts only open the addresses you saved.
-- Requested permissions: `storage` and `unlimitedStorage` (so large wallpapers fit). Nothing else.
-- **Vault passwords are stored unencrypted** in browser storage. Anyone with access to your browser profile could read them. Treat this as a convenience, and keep important credentials in a dedicated password manager.
 
-## License
-Released under the [MIT License](LICENSE). You're free to use, copy, modify, and share it.
+- All data (shortcuts, wallpaper, vault, settings) is stored locally with `chrome.storage.local`.
+- The extension makes no network requests of its own. The search box goes to Google only when you search, and shortcuts open only the addresses you saved.
+- **Voice search** uses the browser's built-in speech recognition. In Chrome, what you say is sent to Google's speech service to be turned into text, like the mic on google.com. This happens only while the mic is on.
+- Permissions requested: `storage` and `unlimitedStorage` (so large wallpapers fit). Nothing else.
+- ⚠️ **Vault passwords are stored unencrypted** in browser storage. Anyone with access to your browser profile could read them. Treat the vault as a convenience, and keep important credentials in a dedicated password manager.
 
 ## Project layout
+
 ```
-manifest.json   extension definition and the single source of the version number
-LICENSE         MIT license
-newtab.html     page structure
-newtab.css      styling
-newtab.js       all behavior
-icons/          16, 48, and 128 px icons
+manifest.json     Extension definition; the single source of the version number
+newtab.html       Page structure
+newtab.css        Styling
+newtab.js         All behaviour (search, voice, shortcuts, sorting, vault, backup)
+mic-setup.html    One-time microphone permission page
+mic-setup.js      Script for the microphone page
+icons/            16, 48 and 128 px icons
+docs/             Logo (SVG + 512 px), banner and screenshot for this README
 ```
 
-The `"key"` line in `manifest.json` pins the extension ID so your data is found again if you move or reload the folder. Don't delete it for personal use.
+## Versioning
 
-## Changelog
-### 1.0.0
-First release as a Chrome extension (converted from the standalone `Search.html` page, last at 1.3.x).
-- Fixed: version number no longer changes when you download a backup
-- Fixed: shortcut and vault text is no longer inserted as HTML
-- Fixed: CSV import handles quotes, commas, empty fields, and Windows line endings
-- Fixed: Alt shortcuts work on macOS; typing `?` in a box no longer opens help
-- Fixed: shortcut URLs are validated and get `https://` added when missing
-- Fixed: large wallpapers no longer hit the browser storage limit
-- Added: reads backups from older versions and reports what it restored
-- Added: vault CSV export, smart import for JSON or CSV
+The version is set in one place only: `"version"` in `manifest.json`. The page reads it from there. Backups, restores and exports never change it. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
+## License
+
+Released under the [MIT License](LICENSE). You're free to use, copy, modify and share it.

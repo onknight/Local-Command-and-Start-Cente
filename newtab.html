@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Command and Start Center</title>
+    <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+
+<input type="file" id="bg-loader" accept="image/*">
+<input type="file" id="import-loader" accept=".json,.csv">
+<input type="file" id="vault-loader" accept=".csv,.json">
+
+<div class="page-title">Local Command and Start Center</div>
+
+<div class="search-area">
+    <form action="https://www.google.com/search" method="get" id="search-form">
+        <input type="text" name="q" id="main-search" class="search-input" placeholder="Search Google..." autofocus autocomplete="off">
+        <button type="button" id="btn-voice" class="voice-btn" title="Voice search (Alt+V)" aria-label="Voice search">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+            </svg>
+        </button>
+    </form>
+    <div id="voice-status" class="voice-status" aria-live="polite"></div>
+</div>
+
+<div class="sort-bar">
+    <button class="btn-data" id="btn-sort" title="Change sort order (Alt+S)">SORT: A-Z</button>
+</div>
+<div class="shortcuts-grid" id="shortcuts"></div>
+
+<div id="vault-explorer">
+    <div style="display:flex; gap:15px; align-items:center;">
+        <input type="text" id="vault-search" class="search-input" placeholder="Search Vault Entries..." autocomplete="off">
+        <button class="btn-data" id="btn-vault-close">CLOSE</button>
+    </div>
+    <div id="vault-list"></div>
+</div>
+
+<div id="hud">
+    <div style="display:flex; gap:40px; flex-grow: 1;">
+        <div class="hud-group">
+            <span class="hud-label">Site Name</span>
+            <span id="hud-name" class="hud-value">---</span>
+        </div>
+        <div class="hud-group">
+            <span class="hud-label">Username</span>
+            <span id="hud-user" class="hud-value">---</span>
+        </div>
+        <div class="hud-group">
+            <span class="hud-label">Password</span>
+            <span id="hud-pass" class="hud-value">••••••••</span>
+        </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+        <button class="btn-data" id="btn-copy-user">Copy User</button>
+        <button class="btn-data" id="btn-copy-pass">Copy Pass</button>
+        <button class="btn-data" id="btn-hud-close" style="color:#ff4444;">CLOSE</button>
+    </div>
+</div>
+
+<div class="footer-controls">
+    <button class="btn-data" style="border-color:var(--primary); color:white;" id="btn-browse">📂 BROWSE VAULT</button>
+    <button class="btn-data" id="btn-import-csv">IMPORT CSV VAULT</button>
+    <button class="btn-data" id="btn-help">? SYSTEM REGISTRY</button>
+    <button class="btn-data" id="btn-backup">DOWNLOAD BACKUP</button>
+    <button class="btn-data" id="btn-export-csv">EXPORT VAULT CSV</button>
+    <button class="btn-data" id="btn-restore">RESTORE DATA</button>
+</div>
+
+<div class="version-tag" id="ui-version-display"></div>
+
+<div id="help-overlay">
+    <h2 style="margin-top:0; color:var(--primary)">System Registry <span id="reg-version-display"></span></h2>
+    <div class="help-section">
+        <h4>Search</h4>
+        <div class="help-row"><span>Voice Search</span> <span><kbd>Alt</kbd> + <kbd>V</kbd></span></div>
+        <div class="help-row"><span>Cancel Voice Search</span> <span><kbd>Esc</kbd></span></div>
+    </div>
+    <div class="help-section">
+        <h4>Management</h4>
+        <div class="help-row"><span>Sort: A-Z / Z-A / Most Used</span> <span><kbd>Alt</kbd> + <kbd>S</kbd></span></div>
+        <div class="help-row"><span>New Shortcut</span> <span><kbd>Alt</kbd> + <kbd>N</kbd></span></div>
+        <div class="help-row"><span>Edit (Hover)</span> <span><kbd>Alt</kbd> + <kbd>E</kbd></span></div>
+        <div class="help-row"><span>Delete (Hover)</span> <span><kbd>Alt</kbd> + <kbd>D</kbd></span></div>
+    </div>
+    <div class="help-section">
+        <h4>Vault Control</h4>
+        <div class="help-row"><span>Purge Vault Data</span> <span><kbd>Alt</kbd> + <kbd>F2</kbd></span></div>
+    </div>
+    <div class="help-section">
+        <h4>Visuals</h4>
+        <div class="help-row"><span>Change Background</span> <span><kbd>Alt</kbd> + <kbd>B</kbd></span></div>
+        <div class="help-row"><span>Reset All Visuals</span> <span><kbd>Alt</kbd> + <kbd>F1</kbd></span></div>
+        <div class="help-row"><span>Nudge Wallpaper</span> <span><kbd>Alt</kbd> + <kbd>Arrows</kbd></span></div>
+    </div>
+    <button class="btn-data" style="width:100%;" id="btn-help-close">CLOSE</button>
+</div>
+
+<script src="newtab.js"></script>
+</body>
+</html>
