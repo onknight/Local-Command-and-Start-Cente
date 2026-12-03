@@ -1,6 +1,9 @@
 <div align="center">
 
 <img src="Local-Command-logo.svg" alt="Local Command and Start Center logo" width="160">
+<p align="center">
+  <img src="https://github.com/onknight/Local-Command-and-Start-Cente/blob/main/sample.jpg?raw=true" alt="Local Command and Start Center Dashboard Preview" width="850">
+</p>
 # Local Command and Start Center
 
 **A private start page for your browser.** It replaces the New Tab page with Google search (now with voice), sortable shortcut tiles, a local password vault and your own wallpaper. Everything is stored on your computer.
