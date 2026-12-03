@@ -1,7 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Local Command and Start Center" width="900">
-
+<img src="Local-Command-logo.svg" alt="Local Command and Start Center logo" width="160">
 # Local Command and Start Center
 
 **A private start page for your browser.** It replaces the New Tab page with Google search (now with voice), sortable shortcut tiles, a local password vault and your own wallpaper. Everything is stored on your computer.
